@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UMPSA Elite Challenge</title>
+<style>
+  :root{
+    --bg:#0b0d14; --panel:#141824; --panel2:#1b2030; --line:#262d40;
+    --gold:#e8b923; --gold-soft:#f5d67a; --ink:#eef1f7; --dim:#98a2b8;
+    --ok:#2ecc8f; --bad:#ef5b6b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:560px;margin:0 auto;padding:18px 16px 32px;min-height:100vh;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);font-weight:700}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  h1{font-size:26px;line-height:1.2;margin:14px 0 6px;font-weight:800;letter-spacing:-.02em}
+  .sub{color:var(--dim);font-size:14px;line-height:1.55;margin:0 0 18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+  .rules{font-size:13.5px;line-height:1.7;color:var(--dim)}
+  .rules b{color:var(--ink)}
+  button{font:inherit;border:0;cursor:pointer}
+  .btn{width:100%;padding:15px 18px;border-radius:14px;background:var(--gold);color:#1a1405;
+    font-weight:800;font-size:16px;letter-spacing:.01em}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+  .btn.dim{background:var(--panel2);color:var(--ink)}
+  .row{display:flex;gap:10px}
+  /* quiz */
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);
+    font-weight:600;margin-bottom:8px}
+  .top .cat{color:var(--gold)}
+  .bar{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+    width:100%;transition:width .25s linear}
+  .q{font-size:20px;line-height:1.4;font-weight:700;margin:4px 0 16px}
+  .opt{display:block;width:100%;text-align:left;background:var(--panel);border:1.5px solid var(--line);
+    color:var(--ink);border-radius:14px;padding:14px 15px;margin:9px 0;font-size:15.5px;line-height:1.4;
+    display:flex;gap:11px;align-items:flex-start}
+  .opt .k{flex:0 0 24px;height:24px;border-radius:7px;background:var(--panel2);color:var(--dim);
+    font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:-1px}
+  .opt.right{border-color:var(--ok);background:rgba(46,204,143,.12)}
+  .opt.right .k{background:var(--ok);color:#07281c}
+  .opt.wrong{border-color:var(--bad);background:rgba(239,91,107,.12)}
+  .opt.wrong .k{background:var(--bad);color:#2c060b}
+  .opt[disabled]{opacity:1}
+  .fb{font-size:14px;line-height:1.5;margin-top:12px;min-height:22px}
+  .fb.good{color:var(--ok)} .fb.no{color:var(--bad)}
+  .src{color:var(--dim);font-size:12px;margin-top:14px;line-height:1.5}
+  /* result */
+  .big{font-size:64px;font-weight:900;color:var(--gold);text-align:center;line-height:1;margin:10px 0 2px;
+    letter-spacing:-.04em}
+  .bigsub{text-align:center;color:var(--dim);font-size:13.5px;margin-bottom:16px}
+  .stats{display:flex;gap:10px;margin:14px 0}
+  .stat{flex:1;background:var(--panel2);border-radius:12px;padding:11px;text-align:center}
+  .stat b{display:block;font-size:19px;color:var(--ink)}
+  .stat span{font-size:11px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+  .mini{font-size:12.5px;color:var(--dim);text-align:center;margin-top:12px;line-height:1.6}
+  code{background:var(--panel2);padding:2px 6px;border-radius:6px;color:var(--gold-soft);font-size:12.5px}
+  .hide{display:none}
+  footer{margin-top:auto;padding-top:18px;color:#5b6478;font-size:11.5px;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand"><span class="dot"></span> UMPSA World Class Elite</div>
+
+  <!-- ============ START ============ -->
+  <section id="s-start">
+    <h1>Elite Challenge</h1>
+    <p class="sub">How well do you actually know UMPSA, Huawei, and engineering &amp; ICT?</p>
+    <div class="card rules">
+      <div>&bull; <b>10 questions</b>, drawn at random from a 30-question bank</div>
+      <div>&bull; <b>15 seconds</b> per question</div>
+      <div>&bull; <b>1 point</b> per correct answer, plus a <b>speed bonus</b> for fast ones</div>
+      <div>&bull; Every question shows its <b>source</b> after you answer</div>
+    </div>
+    <div style="height:14px"></div>
+    <button class="btn" id="go">Start the challenge</button>
+    <div class="mini">No sign-up. Your score is sent to @hovah_aletheia_bot and the leaderboard is posted in the group.</div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="s-quiz" class="hide">
+    <div class="top"><span id="prog">Question 1 / 10</span><span class="cat" id="cat"></span></div>
+    <div class="bar"><i id="timerbar"></i></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="src hide" id="srcbox"></div>
+    <div style="height:14px"></div>
+    <button class="btn hide" id="next">Next question</button>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="s-end" class="hide">
+    <h1 id="endtitle">Nice run.</h1>
+    <div class="big" id="score">0</div>
+    <div class="bigsub" id="scoresub">points</div>
+    <div class="stats">
+      <div class="stat"><b id="correct">0</b><span>Correct</span></div>
+      <div class="stat"><b id="secs">0s</b><span>Time</span></div>
+      <div class="stat"><b id="best">-</b><span>Accuracy</span></div>
+    </div>
+    <button class="btn" id="submit">Send my score to the leaderboard</button>
+    <div style="height:10px"></div>
+    <div class="row">
+      <button class="btn dim" id="again" style="flex:1">Play again</button>
+    </div>
+    <div class="mini" id="fallback"></div>
+  </section>
+
+  <footer>Questions sourced from public material (Wikipedia / umpsa.edu.my / public ICT knowledge).<br>Built for the UMPSA World Class Elite group.</footer>
+</div>
+
+<script>
+/* ---------- question bank: embedded, every item carries a source ---------- */
+const BANK = [{"id":"ump-01","cat":"UMPSA","q":"What does the abbreviation UMPSA stand for?","options":["Universiti Malaysia Pahang Al-Sultan Abdullah","Universiti Malaysia Pahang Science Academy","University Malaysia Pahang Sultan Ahmad","Universiti Malaysia Pahang Sains dan Alam"],"answer":0,"src":"wiki"},{"id":"ump-02","cat":"UMPSA","q":"What is UMPSA's official motto?","options":["Knowledge, Virtue, Service","Engineering, Technology, Creativity","Innovation, Enterprise, Society","Science, Industry, Integrity"],"answer":1,"src":"wiki (Kejuruteraan, Teknologi, Kreativiti)"},{"id":"ump-03","cat":"UMPSA","q":"In which year was UMPSA first established as a public technical university?","options":["1999","2002","2007","2015"],"answer":1,"src":"wiki (16 February 2002)"},{"id":"ump-04","cat":"UMPSA","q":"What was UMPSA called before it became Universiti Malaysia Pahang in 2007?","options":["Kolej Universiti Kejuruteraan dan Teknologi Malaysia (KUKTEM)","Institut Teknologi Pahang","Kolej Universiti Sains dan Teknologi Malaysia","Universiti Teknologi Pahang"],"answer":0,"src":"wiki"},{"id":"ump-05","cat":"UMPSA","q":"Where is UMPSA's main permanent campus located?","options":["Kuantan, Pahang","Gambang, Pahang","Pekan, Pahang","Temerloh, Pahang"],"answer":2,"src":"wiki (Pekan; Gambang is the earlier temporary campus)"},{"id":"ump-06","cat":"UMPSA","q":"Who is the Chancellor of UMPSA?","options":["Al-Sultan Abdullah Ri'ayatuddin Al-Mustafa Billah Shah","Sultan Ibrahim Ismail","Sultan Nazrin Shah","Tunku Azizah Aminah Maimunah"],"answer":0,"src":"wiki"},{"id":"ump-07","cat":"UMPSA","q":"UMPSA is a member of which network of Malaysian technical universities?","options":["MTUN","ASAIHL only","APRU","AUN"],"answer":0,"src":"wiki affiliations: ASAIHL and MTUN"},{"id":"ump-08","cat":"UMPSA","q":"Which of these is NOT one of UMPSA's engineering technology faculties?","options":["Faculty of Civil Engineering Technology","Faculty of Mechanical and Automotive Engineering Technology","Faculty of Chemical and Process Engineering Technology","Faculty of Aerospace and Marine Engineering Technology"],"answer":3,"src":"official faculties page"},{"id":"ump-09","cat":"UMPSA","q":"Which faculty at UMPSA covers computing and IT programmes?","options":["Faculty of Computing","Faculty of Information Science","Faculty of Computer Engineering Technology","Centre for Mathematical Sciences"],"answer":0,"src":"official faculties page"},{"id":"ump-10","cat":"UMPSA","q":"In what year did UMPSA gain autonomous status?","options":["2007","2012","2015","2022"],"answer":2,"src":"wiki (28 November 2015)"},{"id":"ump-11","cat":"UMPSA","q":"UMPSA's stated vision is:","options":["A Distinguished Technological University","A World-Class Research University","A Global Innovation Hub","A Sustainable Entrepreneurial University"],"answer":0,"src":"official corporate information page"},{"id":"ump-12","cat":"UMPSA","q":"Before it was renamed UMPSA in 2022, the university was known as:","options":["Universiti Malaysia Pahang (UMP)","Universiti Teknologi Pahang","Universiti Pahang Malaysia","Kolej Universiti Pahang"],"answer":0,"src":"wiki (UMP, 2007-2022)"},{"id":"hw-01","cat":"Huawei","q":"Which Huawei chip family is designed for AI / AI training and inference?","options":["Kunpeng","Ascend","Kirrin","Balong"],"answer":1,"src":"public product knowledge: Ascend = AI, Kunpeng = ARM server CPU, Kirin = mobile SoC, Balong = modem"},{"id":"hw-02","cat":"Huawei","q":"HarmonyOS is Huawei's:","options":["Cloud database service","Distributed operating system","5G base station platform","Chip design toolchain"],"answer":1,"src":"public"},{"id":"hw-03","cat":"Huawei","q":"GaussDB is Huawei's:","options":["AI framework","Relational database","Server CPU","Optical transport line"],"answer":1,"src":"public"},{"id":"hw-04","cat":"Huawei","q":"MindSpore is:","options":["Huawei's open-source AI framework","A 5G core network function","A storage array line","A data centre cooling system"],"answer":0,"src":"public"},{"id":"hw-05","cat":"Huawei","q":"In Huawei's certification ladder, which is the highest level?","options":["HCIA","HCIP","HCIE","HCNA"],"answer":2,"src":"public (Huawei Certification: HCIA / HCIP / HCIE)"},{"id":"hw-06","cat":"Huawei","q":"OpenEuler is:","options":["An open-source Linux distribution","A 5G RAN product line","An AI model","A cloud billing platform"],"answer":0,"src":"public"},{"id":"hw-07","cat":"Huawei","q":"Which company co-authored the initial 5G NR standardisation work in 3GPP Release 15?","options":["Only Huawei","Huawei together with many other 3GPP members","Huawei and Qualcomm alone","No vendor contributes to 3GPP"],"answer":1,"src":"public standards knowledge (3GPP is a multi-company partnership)"},{"id":"hw-08","cat":"Huawei","q":"Huawei's Public Cloud brand is:","options":["Huawei Cloud","CloudEngine","FusionSphere","OceanStor"],"answer":0,"src":"public (CloudEngine = switch line, OceanStor = storage line)"},{"id":"ict-01","cat":"Engineering & ICT","q":"How many bits are in an IPv6 address?","options":["32","64","128","256"],"answer":2,"src":"public"},{"id":"ict-02","cat":"Engineering & ICT","q":"Which IEEE standard defines Wi-Fi 6?","options":["802.11ac","802.11ax","802.11n","802.11be"],"answer":1,"src":"public (802.11be = Wi-Fi 7)"},{"id":"ict-03","cat":"Engineering & ICT","q":"Which protocol is connection-oriented?","options":["UDP","TCP","ICMP","ARP"],"answer":1,"src":"public"},{"id":"ict-04","cat":"Engineering & ICT","q":"Ohm's law states that:","options":["V = IR","V = I/R","I = VR","R = VI"],"answer":0,"src":"public"},{"id":"ict-05","cat":"Engineering & ICT","q":"How many layers are in the OSI reference model?","options":["4","5","7","8"],"answer":2,"src":"public"},{"id":"ict-06","cat":"Engineering & ICT","q":"The binary number 1011 equals which decimal value?","options":["9","11","13","15"],"answer":1,"src":"public"},{"id":"ict-07","cat":"Engineering & ICT","q":"Which unit measures antenna gain relative to an isotropic radiator?","options":["dBm","dBi","dBc","dBu"],"answer":1,"src":"public (dBm = absolute power, dBi = gain vs isotropic)"},{"id":"ict-08","cat":"Engineering & ICT","q":"In 5G terminology, what does URLLC stand for?","options":["Ultra Reliable Low Latency Communication","Unified Radio Link Layer Control","Ultra Range Low Loss Channel","Universal Radio Local Loop Carrier"],"answer":0,"src":"public (5G ITU-R usage scenarios: eMBB, URLLC, mMTC)"},{"id":"ict-09","cat":"Engineering & ICT","q":"Which of these is a lightweight publish/subscribe protocol commonly used in IoT?","options":["MQTT","FTP","SMTP","SNMP"],"answer":0,"src":"public"},{"id":"ict-10","cat":"Engineering & ICT","q":"LTE is commonly marketed as which generation of mobile technology?","options":["3G","4G","5G","2.5G"],"answer":1,"src":"public"}];
+
+const PER_ROUND = 10, MS_PER_Q = 15000, FAST_MS = 5000, FAST_BONUS = 1;
+const BOT = "hovah_aletheia_bot";
+
+let quiz = [], qi = 0, score = 0, correct = 0, tStart = 0, t0 = 0, timer = null, remaining = 0, locked = false;
+
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function build() {
+  const per = {};
+  BANK.forEach(q => per[q.cat] = (per[q.cat] || 0) + 1);
+  const want = { "UMPSA": 4, "Huawei": 3, "Engineering & ICT": 3 };
+  let picked = [];
+  Object.keys(want).forEach(c => { picked = picked.concat(shuffle(BANK.filter(q => q.cat === c)).slice(0, want[c])); });
+  quiz = shuffle(picked).slice(0, PER_ROUND);
+}
+
+function show(id) {
+  ["s-start", "s-quiz", "s-end"].forEach(s => $(s).classList.toggle("hide", s !== id));
+}
+
+function start() {
+  build(); qi = 0; score = 0; correct = 0; tStart = Date.now(); score = 0;
+  show("s-quiz"); render();
+}
+
+function render() {
+  locked = false;
+  const q = quiz[qi];
+  $("prog").textContent = "Question " + (qi + 1) + " / " + quiz.length;
+  $("cat").textContent = q.cat;
+  $("qtext").textContent = q.q;
+  $("fb").textContent = ""; $("fb").className = "fb";
+  $("srcbox").classList.add("hide");
+  $("next").classList.add("hide");
+
+  const box = $("opts"); box.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    const k = document.createElement("span"); k.className = "k"; k.textContent = letters[i];
+    const s = document.createElement("span"); s.textContent = opt;   /* textContent, not innerHTML: no markup injection */
+    b.appendChild(k); b.appendChild(s);
+    b.onclick = () => answer(i);
+    box.appendChild(b);
+  });
+
+  remaining = MS_PER_Q; t0 = Date.now();
+  $("timerbar").style.width = "100%";
+  clearInterval(timer);
+  timer = setInterval(tick, 100);
+}
+
+function tick() {
+  remaining = MS_PER_Q - (Date.now() - t0);
+  $("timerbar").style.width = Math.max(0, remaining / MS_PER_Q * 100) + "%";
+  if (remaining <= 0) { clearInterval(timer); answer(-1); }
+}
+
+function answer(pick) {
+  if (locked) return;
+  locked = true; clearInterval(timer);
+  const q = quiz[qi], used = Date.now() - t0;
+  const btns = [...document.querySelectorAll(".opt")];
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.answer) b.classList.add("right");
+    else if (i === pick) b.classList.add("wrong");
+  });
+  if (pick === q.answer) {
+    const fast = used < FAST_MS ? FAST_BONUS : 0;
+    score += 1 + fast; correct++;
+    $("fb").className = "fb good";
+    $("fb").textContent = "Correct  +" + (1 + fast) + (fast ? "  (speed bonus)" : "");
+  } else {
+    $("fb").className = "fb no";
+    $("fb").textContent = pick === -1 ? "Time up — the answer is highlighted." : "Not this one — correct answer highlighted.";
+  }
+  $("srcbox").classList.remove("hide");
+  $("srcbox").textContent = "Source: " + q.src;
+  $("next").classList.remove("hide");
+  $("next").textContent = (qi === quiz.length - 1) ? "See my result" : "Next question";
+}
+
+$("next").onclick = () => { qi++; if (qi >= quiz.length) finish(); else render(); };
+
+function finish() {
+  clearInterval(timer);
+  const secs = Math.round((Date.now() - tStart) / 1000);
+  $("score").textContent = score;
+  $("scoresub").textContent = "points out of " + (quiz.length + quiz.length * FAST_BONUS) + " possible";
+  $("correct").textContent = correct + "/" + quiz.length;
+  $("secs").textContent = secs + "s";
+  $("best").textContent = Math.round(correct / quiz.length * 100) + "%";
+  const m = score >= quiz.length + 6 ? "Outstanding." : score >= quiz.length + 3 ? "Strong run." : score >= quiz.length ? "Solid." : "Keep studying.";
+  $("endtitle").textContent = m;
+  const link = "https://t.me/" + BOT + "?start=score-" + score + "-" + secs + "-" + correct;
+  $("submit").onclick = () => { window.location.href = link; };
+  $("fallback").innerHTML = "If the button does nothing, open <code>t.me/" + BOT + "</code> and send:<br><code>/start score-" + score + "-" + secs + "-" + correct + "<\/code>";
+  show("s-end");
+}
+
+$("go").onclick = start;
+$("again").onclick = start;
+</script>
+</body>
+</html>
