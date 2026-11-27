@@ -77,6 +77,7 @@
       <div>&bull; <b>10 questions</b> each round, drawn at random from a 36-question bank</div>
       <div>&bull; <b>15 seconds</b> per question</div>
       <div>&bull; <b>1 point</b> per correct answer, plus a <b>speed bonus</b> for fast ones</div>
+      <div>&bull; At the end, one tap sends your score to the group bot — confirm it with <b>Send</b></div>
       <div>&bull; Mix: <b>UMPSA 3 &middot; Elite 3 &middot; Huawei 2 &middot; Engineering &amp; ICT 2</b></div>
       <div>&bull; Every question shows its <b>source</b> after you answer</div>
     </div>
@@ -107,7 +108,7 @@
       <div class="stat"><b id="secs">0s</b><span>Time</span></div>
       <div class="stat"><b id="best">-</b><span>Accuracy</span></div>
     </div>
-    <button class="btn" id="submit">Send my score to the leaderboard</button>
+    <button class="btn" id="submit">Send my score — then tap Send in Telegram</button>
     <div style="height:10px"></div>
     <div class="row">
       <button class="btn dim" id="again" style="flex:1">Play again</button>
@@ -219,9 +220,13 @@ function finish() {
   $("best").textContent = Math.round(correct / quiz.length * 100) + "%";
   const m = score >= quiz.length + 6 ? "Outstanding." : score >= quiz.length + 3 ? "Strong run." : score >= quiz.length ? "Solid." : "Keep studying.";
   $("endtitle").textContent = m;
-  const link = "https://t.me/" + BOT + "?start=score-" + score + "-" + secs + "-" + correct;
+  // NOTE: /start is swallowed by Hermes as a "platform ping" (gateway/run_inbound.py),
+  // so the payload must ride a normal message: t.me/<bot>?text=<message> pre-fills it.
+  const payload = "score-" + score + "-" + secs + "-" + correct;
+  const link = "https://t.me/" + BOT + "?text=" + encodeURIComponent(payload);
   $("submit").onclick = () => { window.location.href = link; };
-  $("fallback").innerHTML = "If the button does nothing, open <code>t.me/" + BOT + "</code> and send:<br><code>/start score-" + score + "-" + secs + "-" + correct + "<\/code>";
+  $("fallback").innerHTML = "<b>After tapping, Telegram opens the chat with the score already filled in \u2014 just hit Send.</b><br>"
+    + "If nothing opens, message <code>t.me/" + BOT + "</code> with:<br><code>" + payload + "<\/code>";
   show("s-end");
 }
 
